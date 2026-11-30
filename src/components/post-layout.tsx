@@ -18,7 +18,7 @@ export function PostLayout({ post: { source, thumbnail, title, slug, prevPost, n
     <>
       <PostMobileTOC title={title} />
       <div className="border-border container mx-auto flex px-6 lg:border-r lg:px-0">
-        <article className="border-border min-w-0 flex-1 border-x">
+        <article className="border-border min-w-0 flex-1 md:border-x">
           <div className="relative h-64 w-full overflow-hidden md:h-96 lg:h-128">
             <PostImage
               src={thumbnail}
