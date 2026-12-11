@@ -194,5 +194,83 @@
       3000,
       3044
     ]
+  },
+  "src/assets/images/omer-faruk-durna-rrYpTj2a_9E-unsplash.jpg": {
+    "publicId": "assets/images/omer-faruk-durna-rrYpTj2a_9E-unsplash",
+    "width": 6000,
+    "height": 4000,
+    "format": "jpg",
+    "bytes": 2578412,
+    "version": 1795512019,
+    "hash": "5f04eada6ce9b4a627ad329e2f6449bcbb151ec5",
+    "uploadedAt": "2026-11-24T09:20:20.929Z",
+    "cached": false,
+    "breakpoints": [
+      200,
+      320,
+      480,
+      640,
+      800,
+      960,
+      1200,
+      1440,
+      1600,
+      1920,
+      2400,
+      3000,
+      6000
+    ]
+  },
+  "public/thumbnails/sarmat-batagov-bpWilHprnHg-unsplash.jpg": {
+    "publicId": "thumbnails/sarmat-batagov-bpWilHprnHg-unsplash",
+    "width": 4000,
+    "height": 5000,
+    "format": "jpg",
+    "bytes": 2319112,
+    "version": 1795549401,
+    "hash": "707c9dab355205319f48d3601b7bd3b8a054987d",
+    "uploadedAt": "2026-11-24T19:43:22.406Z",
+    "cached": false,
+    "breakpoints": [
+      200,
+      320,
+      480,
+      640,
+      800,
+      960,
+      1200,
+      1440,
+      1600,
+      1920,
+      2400,
+      3000,
+      4000
+    ]
+  },
+  "public/thumbnails/gilley-aguilar-tWJ14HgcBi4-unsplash.jpg": {
+    "publicId": "thumbnails/gilley-aguilar-tWJ14HgcBi4-unsplash",
+    "width": 4200,
+    "height": 5880,
+    "format": "jpg",
+    "bytes": 2849044,
+    "version": 1797001761,
+    "hash": "f401c31f516a6674b3f8fa0755f0e0aee05ec1be",
+    "uploadedAt": "2026-12-11T15:09:22.446Z",
+    "cached": false,
+    "breakpoints": [
+      200,
+      320,
+      480,
+      640,
+      800,
+      960,
+      1200,
+      1440,
+      1600,
+      1920,
+      2400,
+      3000,
+      4200
+    ]
   }
 }
