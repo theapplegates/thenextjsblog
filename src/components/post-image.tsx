@@ -1,24 +1,13 @@
 'use client'
 
-import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import { CloudinaryPicture } from '@/components/cloudinary-picture'
+import { JimpPicture } from '@/components/jimp-picture'
 import { DotPattern } from '@/components/ui/dot-pattern'
-import breakpointsData from '@/data/cloudinary-breakpoints.json'
+import { getPhoto } from '@/lib/jimp-images'
 import { cn } from '@/lib/utils'
 
-interface CloudinaryEntry {
-  width?: number
-  height?: number
-  breakpoints: number[]
-}
-
-type BreakpointManifest = Record<string, number[] | CloudinaryEntry>
-
-const manifest = breakpointsData as BreakpointManifest
-
 const DEFAULT_SIZES
-  = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+  = '(min-width: 1280px) 426px, (min-width: 1024px) 341px, (min-width: 768px) 359px, (min-width: 640px) 592px, calc(100vw - 3rem)'
 
 export interface PostImageProps {
   src?: string
@@ -27,50 +16,9 @@ export interface PostImageProps {
   sizes?: string
   loading?: 'lazy' | 'eager'
   priority?: boolean
-  unoptimized?: boolean
   hoverScale?: boolean
   className?: string
   pictureClassName?: string
-}
-
-function localPathToPublicId(src: string): string | null {
-  if (/^(?:https?:)?\/\//.test(src) || /^(?:data|blob):/.test(src)) {
-    return null
-  }
-
-  if (/\.svg(?:[?#]|$)/i.test(src)) {
-    return null
-  }
-
-  const [pathname] = src.split(/[?#]/)
-  const clean = pathname
-    .replace(/^\/+/, '')
-    .replace(/^public\//, '')
-    .replace(/^src\/assets\/images\//, 'assets/images/')
-    .replace(/\.[^./]+$/, '')
-    .replace(/\/+/g, '/')
-
-  return clean || null
-}
-
-function resolveEntry(entry: number[] | CloudinaryEntry | undefined): {
-  width?: number
-  height?: number
-  breakpoints: number[]
-} | null {
-  if (entry === undefined) {
-    return null
-  }
-
-  if (Array.isArray(entry)) {
-    return { breakpoints: entry }
-  }
-
-  return {
-    width: entry.width,
-    height: entry.height,
-    breakpoints: entry.breakpoints,
-  }
 }
 
 export function PostImage({
@@ -80,41 +28,20 @@ export function PostImage({
   sizes = DEFAULT_SIZES,
   loading = 'lazy',
   priority = false,
-  unoptimized = false,
   hoverScale = false,
   className,
   pictureClassName,
 }: PostImageProps) {
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState(false)
-  const [cloudinaryError, setCloudinaryError] = useState(false)
 
   useEffect(() => {
     setLoaded(false)
     setError(false)
-    setCloudinaryError(false)
   }, [src])
 
   const imageSrc = src ?? ''
   const hasImage = imageSrc !== '' && !error
-  const isRemote = /^(?:https?:)?\/\//.test(imageSrc)
-  const isSvg = /\.svg(?:[?#]|$)/i.test(imageSrc)
-  const shouldUnoptimize = unoptimized || isRemote || isSvg
-
-  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
-  const publicId = imageSrc === '' ? null : localPathToPublicId(imageSrc)
-  const entry
-    = publicId === null ? null : resolveEntry(manifest[publicId])
-  const cloudinaryImage
-    = cloudName !== undefined
-      && cloudName !== ''
-      && publicId !== null
-      && entry !== null
-      && entry.breakpoints.length > 0
-      && !cloudinaryError
-      ? { publicId, entry }
-      : null
-
   const imageClassName = cn(
     'object-cover transition-transform duration-300',
     hoverScale && 'group-hover:scale-105',
@@ -144,40 +71,32 @@ export function PostImage({
         </>
       )}
 
-      {cloudinaryImage !== null
+      {hasImage && (getPhoto(imageSrc)
         ? (
-            <CloudinaryPicture
-              publicId={cloudinaryImage.publicId}
+            <JimpPicture
+              src={imageSrc}
               alt={alt}
-              width={cloudinaryImage.entry.width}
-              height={cloudinaryImage.entry.height}
               sizes={sizes}
-              breakpoints={cloudinaryImage.entry.breakpoints}
               priority={priority}
-              loading={priority ? 'eager' : loading}
+              loading={loading}
               fill
               className={imageClassName}
               pictureClassName={pictureClassName}
               onLoad={() => setLoaded(true)}
-              onError={() => setCloudinaryError(true)}
+              onError={() => setError(true)}
             />
           )
-        : hasImage
-          ? (
-              <Image
-                src={imageSrc}
-                alt={alt}
-                fill
-                sizes={sizes}
-                loading={priority ? 'eager' : loading}
-                priority={priority}
-                unoptimized={shouldUnoptimize}
-                className={imageClassName}
-                onLoad={() => setLoaded(true)}
-                onError={() => setError(true)}
-              />
-            )
-          : null}
+        : (
+            // eslint-disable-next-line next/no-img-element -- External, SVG or intentionally broken MDX example.
+            <img
+              src={imageSrc}
+              alt={alt}
+              loading={priority ? 'eager' : loading}
+              className={cn('absolute inset-0 size-full', imageClassName)}
+              onLoad={() => setLoaded(true)}
+              onError={() => setError(true)}
+            />
+          ))}
     </>
   )
 }

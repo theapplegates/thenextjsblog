@@ -3,10 +3,12 @@ import { SiGithub } from '@icons-pack/react-simple-icons'
 import { CalendarIcon, MapPinIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { FormattedDate } from '@/components/formatted-date'
+import { JimpPicture } from '@/components/jimp-picture'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Link } from '@/i18n/navigation'
+import { getPhoto } from '@/lib/jimp-images'
 
 interface ProfileCardProps {
   profile: Profile
@@ -19,8 +21,14 @@ export function ProfileCard({ profile }: ProfileCardProps) {
     <Card className="h-full rounded-none border-0 shadow-none">
       <CardHeader className="items-center pb-4">
         <Avatar className="border-primary/10 relative mb-4 size-32 overflow-hidden rounded-full border-4">
-          <AvatarImage src={profile.avatar} alt={profile.username} />
-          <AvatarFallback>{profile.username.charAt(0)}</AvatarFallback>
+          {getPhoto(profile.avatar)
+            ? <JimpPicture src={profile.avatar} alt={profile.username} sizes="120px" fill />
+            : (
+                <>
+                  <AvatarImage src={profile.avatar} alt={profile.username} />
+                  <AvatarFallback>{profile.username.charAt(0)}</AvatarFallback>
+                </>
+              )}
         </Avatar>
         <CardTitle className="text-2xl">{profile.name}</CardTitle>
         <CardDescription>{profile.bio ?? t('bio')}</CardDescription>

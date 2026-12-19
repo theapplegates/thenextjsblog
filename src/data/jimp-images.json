@@ -1,0 +1,191 @@
+{
+  "thumbnails/laptop-ai-workspace.jpg": {
+    "hash": "79846a8bfbb938df",
+    "width": 6934,
+    "height": 4623,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ],
+    "social": "/jimp/79846a8bfbb938df-share.jpg"
+  },
+  "thumbnails/laptop-computer-on-table.jpg": {
+    "hash": "5e28432f57ce7000",
+    "width": 6000,
+    "height": 3376,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ],
+    "social": "/jimp/5e28432f57ce7000-share.jpg"
+  },
+  "thumbnails/parker-nate-sWh34pTylRk-unsplash_2.jpg": {
+    "hash": "766c6bd30e247e3e",
+    "width": 4000,
+    "height": 5000,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ]
+  },
+  "thumbnails/pen-writing-on-notebook.jpg": {
+    "hash": "f47f5d5389f908bc",
+    "width": 6000,
+    "height": 4000,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ],
+    "social": "/jimp/f47f5d5389f908bc-share.jpg"
+  },
+  "assets/images/clay-banks-HCzMheZCyyQ-unsplash.jpg": {
+    "hash": "8cfef9c8d55e9cf3",
+    "width": 3044,
+    "height": 2033,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ]
+  },
+  "assets/images/lucas-schneider-ZamSxRBO5WI-unsplash.jpg": {
+    "hash": "bf4e56b9024a55ed",
+    "width": 4672,
+    "height": 6224,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ]
+  },
+  "https://octodex.github.com/images/minion.png": {
+    "hash": "57a7d37664cdc3c0",
+    "width": 896,
+    "height": 896,
+    "widths": [
+      320,
+      400,
+      512,
+      640,
+      768,
+      896
+    ]
+  },
+  "https://octodex.github.com/images/stormtroopocat.jpg": {
+    "hash": "55eea0db763db402",
+    "width": 704,
+    "height": 676,
+    "widths": [
+      320,
+      400,
+      512,
+      640,
+      704
+    ]
+  },
+  "https://octodex.github.com/images/dojocat.jpg": {
+    "hash": "73afab31de9328f1",
+    "width": 896,
+    "height": 896,
+    "widths": [
+      320,
+      400,
+      512,
+      640,
+      768,
+      896
+    ]
+  },
+  "https://avatars.githubusercontent.com/u/12670482?v=4": {
+    "hash": "4b8f1d4ae691f9a1",
+    "width": 460,
+    "height": 460,
+    "widths": [
+      120,
+      240,
+      360
+    ]
+  }
+}

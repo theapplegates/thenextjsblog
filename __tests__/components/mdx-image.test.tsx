@@ -55,8 +55,8 @@ describe('MDXImage', () => {
   it('should pass through a pre-built responsive image without wrapping it', () => {
     render(
       <MDXImage
-        src="https://res.cloudinary.com/demo/image/upload/c_limit,w_800,f_webp,q_auto/photo"
-        srcSet="https://res.cloudinary.com/demo/image/upload/c_limit,w_400,f_webp,q_auto/photo 400w, https://res.cloudinary.com/demo/image/upload/c_limit,w_800,f_webp,q_auto/photo 800w"
+        src="/jimp/demo-800.webp"
+        srcSet="/jimp/demo-400.webp 400w, /jimp/demo-800.webp 800w"
         alt="Responsive photo"
         width={800}
         height={600}

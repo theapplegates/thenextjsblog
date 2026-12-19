@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   return postData
     ? getMetadata({
         title: postData.title,
+        thumbnail: postData.thumbnail,
         description: postData.description,
         locale: resolvedLocale,
         pathname: `/post/${slug}`,

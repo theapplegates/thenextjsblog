@@ -24,7 +24,7 @@ export function PostLayout({ post: { source, thumbnail, title, slug, prevPost, n
               src={thumbnail}
               alt={title}
               priority
-              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 960px"
+              sizes="(min-width: 1280px) 894px, (min-width: 1024px) 638px, (min-width: 768px) 718px, (min-width: 640px) 592px, calc(100vw - 3rem)"
             />
           </div>
           <PostSection>

@@ -1,4 +1,5 @@
 import { PostImage } from '@/components/post-image'
+import { ARTICLE_SIZES } from '@/lib/jimp-images'
 import { cn } from '@/lib/utils'
 
 interface MDXImageProps {
@@ -28,12 +29,9 @@ export function MDXImage({
   decoding,
   fetchPriority,
 }: MDXImageProps) {
-  // A <cloudinary-picture> tag is already rendered to a complete <picture>
-  // with a WebP <img> fallback. Pass that fallback through unchanged instead
-  // of wrapping it in PostImage/Next Image a second time.
   if (srcSet !== undefined) {
     return (
-      // eslint-disable-next-line next/no-img-element -- The Cloudinary tag already provides a complete responsive srcset.
+      // eslint-disable-next-line next/no-img-element -- Preserve an explicitly supplied responsive srcset.
       <img
         src={src}
         srcSet={srcSet}
@@ -57,7 +55,7 @@ export function MDXImage({
           src={src}
           alt={alt}
           placeholder="No Image Available"
-          sizes="(max-width: 768px) calc(100vw - 3rem), (max-width: 1280px) 720px, 814px"
+          sizes={sizes ?? ARTICLE_SIZES}
           className={cn('object-contain', className)}
         />
       </span>

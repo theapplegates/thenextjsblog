@@ -20,7 +20,7 @@ const siteConfig: SiteConfig = {
   author: 'Sabertaz',
   email: 'sabertazimi@gmail.com',
   themeColor: colors.black,
-  url: 'https://blog.tazimi.dev',
+  url: 'https://thenextjsblog.paulapplegate.com',
   socials: {
     github: 'sabertaz',
     x: 'sabertazimi',

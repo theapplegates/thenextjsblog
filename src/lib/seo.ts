@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import type { Locale } from 'next-intl'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
+import { getPhoto } from '@/lib/jimp-images'
 import { siteConfig } from '@/lib/site'
 
 export function getMetadata({
@@ -12,6 +13,7 @@ export function getMetadata({
   x = siteConfig.socials.x,
   locale,
   pathname = '',
+  thumbnail,
 }: {
   title?: string
   description?: string
@@ -20,7 +22,12 @@ export function getMetadata({
   x?: string
   locale?: Locale
   pathname?: string
+  thumbnail?: string
 } = {}): Metadata {
+  const defaultPhoto = '/thumbnails/laptop-ai-workspace.jpg'
+  const preview = getPhoto(thumbnail ?? defaultPhoto)?.social ?? getPhoto(defaultPhoto)?.social
+  const images = preview !== undefined ? [new URL(preview, url).href] : undefined
+
   // Generate alternate language links
   const languages: Record<string, string> = {}
   const isLocale = hasLocale(routing.locales, locale)
@@ -47,6 +54,7 @@ export function getMetadata({
         }
       : undefined,
     openGraph: {
+      images,
       url,
       title,
       description,
@@ -65,6 +73,7 @@ export function getMetadata({
       },
     },
     twitter: {
+      images,
       card: 'summary_large_image',
       site: `@${x}`,
       siteId: `@${x}`,

@@ -1,3 +1,5 @@
+> Archived instructions for the previous pipeline. See [the Jimp guide](Add_Image_plus-Info.md) for this branch.
+
 # Responsive images with Cloudinary
 
 /Users/paulapplegate/Documents/Nextjs-jxl-working-checkout/

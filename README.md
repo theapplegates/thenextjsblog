@@ -8,7 +8,9 @@
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/sabertazimi/blog/codeql-analysis.yml?branch=main&label=CodeQL&logo=github&style=for-the-badge)](https://github.com/sabertaz/blog/actions/workflows/codeql-analysis.yml)
 [![Vitest Coverage](https://img.shields.io/codecov/c/github/sabertazimi/blog?logo=codecov&style=for-the-badge)](https://codecov.io/gh/sabertazimi/blog)
 
-An awesome [blog](https://blog.tazimi.dev) system based on Next.js.
+[This blog](https://thenextjsblog.paulapplegate.com/en-US/post) uses Next.js and local Jimp image processing.
+
+See [Add and test photos](Add_Image_plus-Info.md) for the JPEG XL, AVIF and WebP workflow.
 
 |                  Default                  |                             Custom                             |
 | :---------------------------------------: | :------------------------------------------------------------: |
