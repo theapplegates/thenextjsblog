@@ -1,4 +1,28 @@
 {
+  "thumbnails/Game_Title_.jpg": {
+    "hash": "cd105b6089058290",
+    "width": 2528,
+    "height": 1696,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ],
+    "social": "/jimp/cd105b6089058290-share.jpg"
+  },
   "thumbnails/dzo-n6Fp9m8IjO4-unsplash.jpg": {
     "hash": "c176034052b973e3",
     "width": 3240,
