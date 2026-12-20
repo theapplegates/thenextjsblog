@@ -1,4 +1,5 @@
 # Responsive photos with Jimp
+File name, ~/Documents/	next-jimp
 
 The English and Chinese posts share one local photo collection. The browser gets JPEG XL first, AVIF second and a WebP fallback. Jimp runs during development startup and production builds. It needs no Cloudinary credentials.
 
