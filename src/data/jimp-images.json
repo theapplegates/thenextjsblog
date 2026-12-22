@@ -165,6 +165,29 @@
       1920
     ]
   },
+  "assets/images/europeana-painting.jpg": {
+    "hash": "559dddda66d509c8",
+    "width": 3126,
+    "height": 4934,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ]
+  },
   "assets/images/lucas-schneider-ZamSxRBO5WI-unsplash.jpg": {
     "hash": "bf4e56b9024a55ed",
     "width": 4672,
