@@ -211,6 +211,29 @@
       1920
     ]
   },
+  "assets/images/nataliya-melnychuk-QJrxW9vhWK8-unsplash.jpg": {
+    "hash": "0951c621f747e8f0",
+    "width": 3567,
+    "height": 5350,
+    "widths": [
+      320,
+      360,
+      400,
+      448,
+      512,
+      600,
+      640,
+      720,
+      816,
+      896,
+      1024,
+      1200,
+      1344,
+      1600,
+      1800,
+      1920
+    ]
+  },
   "https://octodex.github.com/images/minion.png": {
     "hash": "57a7d37664cdc3c0",
     "width": 896,
