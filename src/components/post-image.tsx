@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { JimpPicture } from '@/components/jimp-picture'
+import { CloudinaryPicture } from '@/components/cloudinary-picture'
 import { DotPattern } from '@/components/ui/dot-pattern'
-import { getPhoto } from '@/lib/jimp-images'
+import { getPhoto } from '@/lib/cloudinary-images'
 import { cn } from '@/lib/utils'
 
 const DEFAULT_SIZES
@@ -73,7 +73,7 @@ export function PostImage({
 
       {hasImage && (getPhoto(imageSrc)
         ? (
-            <JimpPicture
+            <CloudinaryPicture
               src={imageSrc}
               alt={alt}
               sizes={sizes}

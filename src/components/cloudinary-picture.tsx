@@ -1,5 +1,5 @@
 import type { ReactEventHandler } from 'react'
-import { ARTICLE_SIZES, getPhoto, sourceSet } from '@/lib/jimp-images'
+import { ARTICLE_SIZES, getPhoto, imageUrl, sourceSet } from '@/lib/cloudinary-images'
 import { cn } from '@/lib/utils'
 
 interface PictureProps {
@@ -15,7 +15,7 @@ interface PictureProps {
   onError?: ReactEventHandler<HTMLImageElement>
 }
 
-export function JimpPicture({
+export function CloudinaryPicture({
   src,
   alt,
   sizes = ARTICLE_SIZES,
@@ -29,9 +29,9 @@ export function JimpPicture({
 }: PictureProps) {
   const photo = getPhoto(src)
   if (!photo)
-    throw new Error(`Missing Jimp image "${src}". Check the filename and run pnpm images.`)
+    throw new Error(`Missing Cloudinary image "${src}". Check the filename and run pnpm images.`)
   if (typeof alt !== 'string')
-    throw new TypeError('JimpPicture needs alt text. Use alt="" for a decorative image.')
+    throw new TypeError('CloudinaryPicture needs alt text. Use alt="" for a decorative image.')
 
   const width = photo.widths.at(-1) ?? photo.width
   const height = Math.max(1, Math.round(width * photo.height / photo.width))
@@ -44,8 +44,8 @@ export function JimpPicture({
       <source type="image/jxl" sizes={hint} srcSet={sourceSet(photo, 'jxl')} />
       <source type="image/avif" sizes={hint} srcSet={sourceSet(photo, 'avif')} />
       <img
-        src={`/jimp/${photo.hash}-${fallback}.webp`}
-        srcSet={sourceSet(photo, 'webp')}
+        src={imageUrl(photo, 'jpg', fallback)}
+        srcSet={sourceSet(photo, 'jpg')}
         sizes={hint}
         alt={alt}
         width={width}

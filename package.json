@@ -27,7 +27,7 @@
   "browserslist": "last 2 versions",
   "scripts": {
     "dev": "next dev",
-    "predev": "node scripts/images.mjs && node scripts/build-search-index.mjs",
+    "predev": "node --env-file-if-exists=.env.local scripts/images.mjs && node scripts/build-search-index.mjs",
     "clone": "git clone https://$VERCEL_GIT_PROVIDER.com/$VERCEL_GIT_REPO_OWNER/$VERCEL_GIT_REPO_SLUG && rm -fr .git && cp -fr $VERCEL_GIT_REPO_SLUG/.git . && rm -fr $VERCEL_GIT_REPO_SLUG",
     "build": "next build",
     "serve": "next start",
@@ -36,7 +36,7 @@
     "lint:type-check": "tsc --noEmit",
     "lint:fix": "eslint . --fix && stylelint ./src/**/*.css --fix",
     "test": "vitest",
-    "prebuild": "node scripts/images.mjs && node scripts/build-search-index.mjs",
+    "prebuild": "node --env-file-if-exists=.env.local scripts/images.mjs && node scripts/build-search-index.mjs",
     "search:index": "node scripts/build-search-index.mjs",
     "test:all": "vitest run",
     "e2e": "playwright test",
@@ -44,8 +44,9 @@
     "e2e:report": "playwright show-report",
     "changeset": "commit-and-tag-version --dry-run -s",
     "release": "commit-and-tag-version -s",
-    "images": "node scripts/images.mjs",
-    "images:check": "node scripts/images.mjs && node scripts/check-images.mjs"
+    "images": "node --env-file-if-exists=.env.local scripts/images.mjs",
+    "images:check": "node --env-file-if-exists=.env.local scripts/images.mjs && node scripts/check-images.mjs",
+    "cloudinary:breakpoints": "node --env-file-if-exists=.env.local scripts/images.mjs"
   },
   "dependencies": {
     "@bprogress/next": "^3.2.12",
@@ -83,10 +84,6 @@
   "devDependencies": {
     "@dg-scripts/eslint-config": "^6.2.0",
     "@dg-scripts/stylelint-config": "^6.2.0",
-    "@jimp/core": "2.3.1",
-    "@jimp/wasm-avif": "2.3.1",
-    "@jimp/wasm-jxl": "2.3.1",
-    "@jimp/wasm-webp": "2.3.1",
     "@next/eslint-plugin-next": "^16.2.10",
     "@octokit/rest": "^22.0.1",
     "@playwright/test": "^1.61.1",
@@ -105,11 +102,11 @@
     "@vitejs/plugin-react": "^6.0.3",
     "@vitest/coverage-v8": "4.1.10",
     "babel-plugin-react-compiler": "^1.0.0",
+    "cloudinary": "^2.11.0",
     "commit-and-tag-version": "^13.0.0",
     "dotenv": "^18.0.10",
     "eslint": "^10.7.0",
     "gray-matter": "^4.0.3",
-    "jimp": "2.3.1",
     "jsdom": "^29.1.1",
     "prettier": "^3.9.5",
     "prettier-plugin-tailwindcss": "^0.8.1",

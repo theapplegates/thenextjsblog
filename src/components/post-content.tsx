@@ -3,7 +3,7 @@
 import type { MDXRemoteSerializeResult } from 'next-mdx-remote'
 import { MDXRemote } from 'next-mdx-remote'
 import dynamic from 'next/dynamic'
-import { JimpPicture } from '@/components/jimp-picture'
+import { CloudinaryPicture } from '@/components/cloudinary-picture'
 import { MDXAdmonition } from '@/components/mdx-admonition'
 import { MDXCode } from '@/components/mdx-code'
 import { MDXImage } from '@/components/mdx-image'
@@ -24,7 +24,7 @@ const mdxComponents = {
   pre: MDXCode,
   Button,
   Editor: MDXEditor,
-  JimpPicture,
+  CloudinaryPicture,
 }
 
 export function PostContent({ source }: PostContentProps) {

@@ -1,7 +1,8 @@
-import images from '@/data/jimp-images.json'
+import images from '@/data/cloudinary-images.json'
 
 export interface Photo {
-  hash: string
+  cloudName: string
+  asset: string
   width: number
   height: number
   widths: number[]
@@ -17,8 +18,14 @@ export function getPhoto(src: string): Photo | undefined {
   return Object.hasOwn(photos, key) ? photos[key] : undefined
 }
 
-export function sourceSet(photo: Photo, format: 'jxl' | 'avif' | 'webp') {
-  return photo.widths.map(w => `/jimp/${photo.hash}-${w}.${format} ${w}w`).join(', ')
+type Format = 'jxl' | 'avif' | 'jpg'
+
+export function imageUrl(photo: Photo, format: Format, width: number) {
+  return `https://res.cloudinary.com/${photo.cloudName}/image/upload/c_limit,w_${width},q_auto,f_${format}/${photo.asset}`
+}
+
+export function sourceSet(photo: Photo, format: Format) {
+  return photo.widths.map(w => `${imageUrl(photo, format, w)} ${w}w`).join(', ')
 }
 
 // The article loses 24px of padding on each side twice, then a 384px TOC at lg.

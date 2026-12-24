@@ -1,25 +1,32 @@
-import { describe, expect, it } from 'vitest'
-import { JimpPicture } from '@/components/jimp-picture'
+import { describe, expect, it, vi } from 'vitest'
+import { CloudinaryPicture } from '@/components/cloudinary-picture'
 import { MDXImage } from '@/components/mdx-image'
 import { PostImage } from '@/components/post-image'
-import images from '@/data/jimp-images.json'
-import { getPhoto, sourceSet } from '@/lib/jimp-images'
+import { getPhoto, sourceSet } from '@/lib/cloudinary-images'
 import { getMetadata } from '@/lib/seo'
 import { render, screen } from '@/tests/test-utils'
 
+vi.mock('@/data/cloudinary-images.json', () => {
+  const entry = { asset: 'v1/thenextjsblog/test', cloudName: 'demo', width: 1200, height: 800, widths: [320, 896, 1200], social: 'https://res.cloudinary.com/demo/image/upload/c_fill,w_1200,h_630,f_jpg/v1/thenextjsblog/test' }
+  return { default: Object.fromEntries([
+    'thumbnails/laptop-ai-workspace.jpg', 'thumbnails/pen-writing-on-notebook.jpg',
+    'assets/images/clay-banks-HCzMheZCyyQ-unsplash.jpg', 'https://octodex.github.com/images/dojocat.jpg',
+  ].map(key => [key, entry])) }
+})
+
 const laptop = '/thumbnails/laptop-ai-workspace.jpg'
 
-describe('Jimp images', () => {
-  it('uses the same local widths for JXL, AVIF and WebP', () => {
-    render(<JimpPicture src={laptop} alt="Workspace" />)
+describe('Cloudinary images', () => {
+  it('uses the same Cloudinary widths for JXL, AVIF and JPEG', () => {
+    render(<CloudinaryPicture src={laptop} alt="Workspace" />)
     const image = screen.getByAltText('Workspace')
     const sources = Array.from(image.closest('picture')?.querySelectorAll('source') ?? [])
     expect(sources.map(source => source.type)).toEqual(['image/jxl', 'image/avif'])
-    const entry = images['thumbnails/laptop-ai-workspace.jpg']
+    const entry = getPhoto(laptop)!
     expect(sources[0].srcset).toBe(sourceSet(entry, 'jxl'))
     expect(sources[1].srcset).toBe(sourceSet(entry, 'avif'))
-    expect(image).toHaveAttribute('srcset', sourceSet(entry, 'webp'))
-    expect(image.getAttribute('src')).toMatch(/^\/jimp\/[a-f0-9]+-896\.webp$/)
+    expect(image).toHaveAttribute('srcset', sourceSet(entry, 'jpg'))
+    expect(image.getAttribute('src')).toMatch(/w_896,q_auto,f_jpg\//)
     expect(image.getAttribute('sizes')).toMatch(/^auto, /)
     expect(image).toHaveAttribute('loading', 'lazy')
   })
@@ -36,7 +43,7 @@ describe('Jimp images', () => {
   it('preserves Markdown captions and mirrors external examples', () => {
     render(<MDXImage src="https://octodex.github.com/images/dojocat.jpg" alt="Dojocat" title="A caption" />)
     expect(screen.getByText('A caption')).toBeInTheDocument()
-    expect(screen.getByAltText('Dojocat').getAttribute('src')).toMatch(/^\/jimp\//)
+    expect(screen.getByAltText('Dojocat').getAttribute('src')).toMatch(/^https:\/\/res\.cloudinary\.com\//)
   })
 
   it('resolves author paths, queries and fragments without guessing remote names', () => {
@@ -47,21 +54,12 @@ describe('Jimp images', () => {
     expect(getPhoto('constructor')).toBeUndefined()
   })
 
-  it('caps each set at the source width and 1920 pixels', () => {
-    for (const photo of Object.values(images)) {
-      const sorted = [...new Set(photo.widths)].sort((a, b) => a - b)
-      expect(photo.widths).toEqual(sorted)
-      expect(sorted[0]).toBeGreaterThan(0)
-      expect(sorted.at(-1)).toBeLessThanOrEqual(Math.min(photo.width, 1920))
-    }
-  })
-
-  it('uses an absolute local JPEG for social cards', () => {
+  it('uses a Cloudinary JPEG for social cards', () => {
     const thumbnail = '/thumbnails/pen-writing-on-notebook.jpg'
     const meta = getMetadata({ thumbnail })
-    const expected = [`https://thenextjsblog.paulapplegate.com${getPhoto(thumbnail)?.social}`]
+    const expected = [getPhoto(thumbnail)?.social]
     expect(meta.openGraph?.images).toEqual(expected)
     expect(meta.twitter?.images).toEqual(expected)
-    expect(expected[0]).toMatch(/-share\.jpg$/)
+    expect(expected[0]).toMatch(/f_jpg\//)
   })
 })

@@ -108,18 +108,6 @@ importers:
       '@dg-scripts/stylelint-config':
         specifier: ^6.2.0
         version: 6.2.0(postcss@8.5.20)(stylelint-order@8.1.1(stylelint@17.14.1(supports-color@10.2.2)(typescript@6.0.3)))(stylelint@17.14.1(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)
-      '@jimp/core':
-        specifier: 2.3.1
-        version: 2.3.1(supports-color@10.2.2)
-      '@jimp/wasm-avif':
-        specifier: 2.3.1
-        version: 2.3.1
-      '@jimp/wasm-jxl':
-        specifier: 2.3.1
-        version: 2.3.1
-      '@jimp/wasm-webp':
-        specifier: 2.3.1
-        version: 2.3.1
       '@next/eslint-plugin-next':
         specifier: ^16.2.10
         version: 16.2.10
@@ -174,6 +162,9 @@ importers:
       babel-plugin-react-compiler:
         specifier: ^1.0.0
         version: 1.0.0
+      cloudinary:
+        specifier: ^2.11.0
+        version: 2.11.0
       commit-and-tag-version:
         specifier: ^13.0.0
         version: 13.0.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.0)
@@ -186,9 +177,6 @@ importers:
       gray-matter:
         specifier: ^4.0.3
         version: 4.0.3
-      jimp:
-        specifier: 2.3.1
-        version: 2.3.1(supports-color@10.2.2)
       jsdom:
         specifier: ^29.1.1
         version: 29.1.1
@@ -366,9 +354,6 @@ packages:
   '@bcoe/v8-coverage@1.0.2':
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
-
-  '@borewit/text-codec@0.2.3':
-    resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
 
   '@bprogress/core@1.3.4':
     resolution: {integrity: sha512-q/AqpurI/1uJzOrQROuZWixn/+ARekh+uvJGwLCP6HQ/EqAX4SkvNf618tSBxL4NysC0MwqAppb/mRw6Tzi61w==}
@@ -903,162 +888,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@jimp/core@2.3.1':
-    resolution: {integrity: sha512-foOrVhbz79Px9UXCywa4NduzsmOvwaeYdVaAkcHmlstk5ZtLkn7bG5jfZVsmb7LjhRiJBY4TwEfEKle7ykf3/w==}
-    engines: {node: '>=22'}
-
-  '@jimp/diff@2.3.1':
-    resolution: {integrity: sha512-b4Eo1k2oYqvBmjZUgScXV8KASa8PqQG3kSWj+OCBx/L+feGAbDeduE7ZQbDXnTDCT3Vhhh98ipOlYY1Wn6ITIA==}
-    engines: {node: '>=22'}
-
-  '@jimp/file-ops@2.3.1':
-    resolution: {integrity: sha512-WJN7qbj287zWxMgI5AjIIO8L/lnL8WjzgLGvxHXJCiHH8n3BLvdogCY6XwYw5FLGTJeSapc0vdYaZ2h/w/Qizg==}
-    engines: {node: '>=22'}
-
-  '@jimp/image-q@2.3.1':
-    resolution: {integrity: sha512-8z8Neu9qGF49BPi2gIUd3Tp00e2AjOBGSy7Bl4kXmIJtyA4LGq1+HPHMWU8cuqfeo5LIfE1BXUvUHj/ynPio+w==}
-    engines: {node: '>=22'}
-
-  '@jimp/jpeg-js@2.3.1':
-    resolution: {integrity: sha512-PMowW5AJ+n9Ikk9nxbOTTPUvSAIRp9gQ8B2C/HZIJ9afbp1aExNHf6jP4l2mAFSidVrvHP8pYRxNQ4MMiTYmTw==}
-    engines: {node: '>=22'}
-
-  '@jimp/js-bmp@2.3.1':
-    resolution: {integrity: sha512-G659M4x9opFeuEYBV09ro02ru+z0CwOkUMUKSx6ZRnFekzZxwSQV5Luk/RMX2AtFga9RIy4vgc8ni3i0/FPd5A==}
-    engines: {node: '>=22'}
-
-  '@jimp/js-gif@2.3.1':
-    resolution: {integrity: sha512-8x4QFz87CvA0+1D0Z/DVqx8aETZyuqjxAe2G7Bhe9weq4vv2OlEGB3ztoKENMKx8ikbGfuX0H03a0PjaQRVgFQ==}
-    engines: {node: '>=22'}
-
-  '@jimp/js-ico@2.3.1':
-    resolution: {integrity: sha512-fV7cASCJubU9CmaEQ20eOMIVI3aLauloKClcmplzzvHx8Dr/IbiCve85z+nk/Fn1RnZZ4kGFLEJfsd9mZ+t2fQ==}
-    engines: {node: '>=22'}
-
-  '@jimp/js-jpeg@2.3.1':
-    resolution: {integrity: sha512-iCiXjV7ZLKGpv862AE8vRWncESU4HX6E8yNfEKgZv0DGDHaSeZydgCZduFa3sLW+hGUtwXnATk5LGSjkFWN3Ww==}
-    engines: {node: '>=22'}
-
-  '@jimp/js-png@2.3.1':
-    resolution: {integrity: sha512-qYjTgzfU2jXK874tXDS4+UU5rfV8EZsCH6zFwqlmeZoCEiVVhs6ETe8TNA62j6mERN3STgPrrHxLaAS4HG5TEA==}
-    engines: {node: '>=22'}
-
-  '@jimp/js-tiff@2.3.1':
-    resolution: {integrity: sha512-VGSgBs+WUarBCe1Ibqs/p7r5KAtOE6lI3eXSp6mNrams41iFdpDsyBEdw40lNcWXj63vrqJqVL8JZed1f0EchQ==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-blit@2.3.1':
-    resolution: {integrity: sha512-V/0Atsyr+nYmjGyYIlxtTL/QnL1cdXhQBjR+UsJGEMrqT4CS6pyxROIyY0tisXYpIKgA5lFiPeFLGjd7ppo2lQ==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-blur@2.3.1':
-    resolution: {integrity: sha512-910zfNCMl+uCN10AMePvPI93buu8jrh4bddGvwdLRwJk8pdTAfKX/soR/GfqxVFXukX+1SL3IwhcW6BBIwYh3g==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-border@2.3.1':
-    resolution: {integrity: sha512-LDZftrU7H1JRnU17WLA29KiUwbsBitCAlyCKVakEXbRGU30jexvzUANF+k9O+RI/9/xzvs+byuUcxvJtprXCow==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-circle@2.3.1':
-    resolution: {integrity: sha512-pn7TAv8tF+HKVSPsiLJpZY3UIcjSxOqC7HGxiaVxMgIKSTUmRC5M8RdKSDXCBtQMOc4l5av/xulsB970CyvNLw==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-color@2.3.1':
-    resolution: {integrity: sha512-nIupPKMY/xvocEYuk3Sp2hPhe3TjN9MqW6ULWKuZDGiB7ukzVLVroXaa41MuoFqVYz4/Gfrl7Gb/IycfznLYTA==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-contain@2.3.1':
-    resolution: {integrity: sha512-gzVlRgVVxboW8/rMVeX3trbsygL70ZGWfUDnD6dHa0rJTlZHIm3QKjyL505/lBa2Y6lDi6v/u1ZVJvoCRLLpCw==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-cover@2.3.1':
-    resolution: {integrity: sha512-j4icg94t7lZ9mcjjGQ/m7FM99he44pbvDI0rS9D2VqSGVJQmeorJ1UqsiDvoGTpmVIlhoXlEwR1HInK8L3QzxA==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-crop@2.3.1':
-    resolution: {integrity: sha512-SE9oVXWbim6Ra98zHwIkIcjmjNmyHxDzD/VzBY/ZupKVnm1Y4/5/1PlRChEt4zm7FJ03hpQ97LY1tsaihj66Tg==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-displace@2.3.1':
-    resolution: {integrity: sha512-KlaZJrfesLQ27y+ewZyOUT05T16VU0qbhIFr7nm9ntFkQrAp+H4ula09+7kjr4/B1Y4f5arK8Z7qs7HYWl+K9w==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-dither@2.3.1':
-    resolution: {integrity: sha512-x1h/V+zY+Dz/vGRBPQm3QcBk18mQsBLfJWZ0bRQO8AXx9bHXcR49TbRzwHRUA2rnrzCrj7aUDBSN3la5vFsI4Q==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-draw@2.3.1':
-    resolution: {integrity: sha512-7HvY38QgfVprGLlBdEMDX9mDCaihFUwPuu0oZ5sK115j05wow47C7ofz1IQJci2OaSmNKj/0bbwlKrAP8bhS4A==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-fisheye@2.3.1':
-    resolution: {integrity: sha512-BTIO6rcAhGpwyNLRdomw02A8rRwc9DevdQ8dDvxm2+YukidyYMRM8/Eoyir28jwVscUcs2nz/tRnmi8292CA1Q==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-flip@2.3.1':
-    resolution: {integrity: sha512-0LKz4imFmMh9t6HodcexHwQDnHUIpdTGArkNCLZ4YnL8C3CpWJT/isS8OusvvLbL9KraeEWmwiiSPAgySTkp7g==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-hash@2.3.1':
-    resolution: {integrity: sha512-/P/JhaljDvb6pfpwAAmXxlfpIIXpXQu/b4nfZWkGib/rYOI1aBe3jKnnOBXiWFCEzz/nhuvoCaBTSfo2Ks3hQw==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-lut@2.3.1':
-    resolution: {integrity: sha512-EW319t8FThv1sPwh/bzUH+ndEjy2ez1/BQinQ1VHKPfFHGka7XWsVvj1yxWAIFNA594jQus4oOIRa7zp6rDUqg==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-mask@2.3.1':
-    resolution: {integrity: sha512-KpzyzQv6gSJ2JHbHnBscb2jSgNlRq04BtuK/vdLhhQx9GKE7+jK2PKwutfWuI+nSf2rgtv/3SjTs/W3iC2s4gg==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-morphology@2.3.1':
-    resolution: {integrity: sha512-g9UmoC3Ouhx7wq90Rm4loNCDVOIYuUKvJfNFftA1rTz7tI5cbvFQDdoKlGlNO+ty62GYWh+ojRrUNtiPOHzW4w==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-print@2.3.1':
-    resolution: {integrity: sha512-kQeDt0HuD6c3a4rqo/DR8An7CBdTtpBcOufx6jk1Z2UE8OJ8oNyj1JClBe36gM24bENm1TVf+p6eGLbo3017qg==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-quantize@2.3.1':
-    resolution: {integrity: sha512-4FK/J9FQDODnYf9THkIst2s9R0qVKhyb+jzJsqa1S/YrSvYvWj75GdcpdCauYVVeJXGRTpqfuMWKUhZcvBEdNQ==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-resize@2.3.1':
-    resolution: {integrity: sha512-qaZepvqDwXLxW0pVPo0B9ToKgYYCRhGKDWTgz1ApRSkL8jwJT2YdAoPvoc2DP6I0XvPW2TQv31PTrxn2XP4NmA==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-rotate@2.3.1':
-    resolution: {integrity: sha512-+7+kC35UvihP1e2TTl6Xl0oVuU4XHGrxFOkSqajUVrIdNPoLRVRknZThyFThpgVMRxOp3VTdeTdpKtOm65OvHg==}
-    engines: {node: '>=22'}
-
-  '@jimp/plugin-threshold@2.3.1':
-    resolution: {integrity: sha512-Oyx/n1VpVQvlszJ2ukEoh0DAyRA8gU2rpy+Jf5eMdI+1anfkBPNRo1Kv7AZw9dZwuxickqD0+G1b4gw/ifSsEQ==}
-    engines: {node: '>=22'}
-
-  '@jimp/pngjs@2.3.1':
-    resolution: {integrity: sha512-nCdvS9pPOvKKcKhXMn0oYU1kBdQeFDrpsJSZpI6jrSRcLY3rAvoqYFihxJhcCBK1Z1++hOZmfAyrHaIwpjhT0w==}
-    engines: {node: '>=22'}
-
-  '@jimp/types@2.3.1':
-    resolution: {integrity: sha512-beRodv6x7y7Z5Sj8ti5dQgl2yam4iAcrsga+leWT5CSdwjovRDBKgsFNOfyYmZR8qCvQxYjl0/XobpnBwZms5g==}
-    engines: {node: '>=22'}
-
-  '@jimp/utils@2.3.1':
-    resolution: {integrity: sha512-SMALjbXcuo+TmEXDpJVXTSAztd8LeAsPuGoGNzGAmfAIq/8UAvrMPR0NzQuAxVAIBMWH72NDqRjMjfsQlSXmcg==}
-    engines: {node: '>=22'}
-
-  '@jimp/wasm-avif@2.3.1':
-    resolution: {integrity: sha512-0lpBlyu1DJF8v/40xX8AkqN5qMOhGbflbef8vfNjvfMM5R42Ju/+n6Tk5KW360EpKpdiAJC5SFq6kydKbrCD6A==}
-    engines: {node: '>=22'}
-
-  '@jimp/wasm-jxl@2.3.1':
-    resolution: {integrity: sha512-tuJ0RfIE2yoBRNyeeqBAEGwUccQFMZv3rflMiawyOlwpGqTEz3WswtjH4O+pvY8nXOFhtFD8qS9ZnYrA/eR4SA==}
-    engines: {node: '>=22'}
-
-  '@jimp/wasm-webp@2.3.1':
-    resolution: {integrity: sha512-VL4nX6htsecisqSLYrs4bFzTPFDxMLd+s8SFGD/UvME4XDRc9HIbYKlR5IGpuTNdnVRc1XMELox7RHJB8mI96g==}
-    engines: {node: '>=22'}
-
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
 
@@ -1074,15 +903,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
-
-  '@jsquash/avif@2.1.1':
-    resolution: {integrity: sha512-LMRxd0fMgfCLtobDh0/sFYJMMiRJTNYSEEWvRDKXlAeZ08t3gI5V+1thIT0XjXJ+SVG7Zug9B0XPyx0Ti5VRNA==}
-
-  '@jsquash/jxl@1.3.0':
-    resolution: {integrity: sha512-IVOPTneyOd9eBAuow+FnCYIP6wkIc7CjrCDnZGiqAPyJ63vMVxv3zoWiucGiZVh6u9vi/l40AkcS9QwkoVSAqA==}
-
-  '@jsquash/webp@1.5.0':
-    resolution: {integrity: sha512-KggLoj2MnRSfIqTeKe1EmbljTX2vuV7mh79k89PCL1pyqiDULcPM1L47twxXt0hkb68F70bXiL31MxsuoZtKFw==}
 
   '@keyv/bigmap@1.3.1':
     resolution: {integrity: sha512-WbzE9sdmQtKy8vrNPa9BRnwZh5UF4s1KTmSK0KUVLo3eff5BlQNNWDnFOouNpKfPKDnms9xynJjsMYjMaT/aFQ==}
@@ -2272,13 +2092,6 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@tokenizer/inflate@0.6.1':
-    resolution: {integrity: sha512-EuqSyHdOXN61cc5/rsW6uUn1TJZJGZr56jlkUbsLwVJ6uHgvwQyFkYfOCf+zzPFAYjftPk1WeJnEhpLVvzbm1A==}
-    engines: {node: '>=18'}
-
-  '@tokenizer/token@1.0.0':
-    resolution: {integrity: sha512-Tjk9lFJpKHumVDx+AnOG4JZcdIiD2gbuJxDxaaS+5RJc3uM7vlxrH8UxTMehO1wg6JARkcohRqaECQ3vyw39gw==}
-
   '@tybys/wasm-util@0.10.2':
     resolution: {integrity: sha512-RoBvJ2X0wuKlWFIjrwffGw1IqZHKQqzIchKaadZZfnNpsAYp2mM0h36JtPCjNDAHGgYez/15uMBpfGwchhiMgg==}
 
@@ -2538,9 +2351,6 @@ packages:
     resolution: {integrity: sha512-44mvgtPvohuU/70DdY5Oz2AIrLJ9k6/5x4KmoSvPwO+5Moijo0+N9D0fKbbYZQWP1hNm5CpOf+E01jhxG/r8xg==}
     engines: {node: '>=14'}
 
-  any-base@1.1.0:
-    resolution: {integrity: sha512-uMgjozySS8adZZYePpaWs8cxB9/kdzmpX6SgJZ+wbz1K5eYk5QMYDVJaZKhxyIHUdnnJkfR7SVgStgH7LkGUyg==}
-
   are-docs-informative@0.0.2:
     resolution: {integrity: sha512-ixiS0nLNNG5jNQzgZJNoUpBKdo9yTYZMGJ+QgT2jmjR7G7+QHRCc4v6LQ3NgE7EBJq+o0ams3waJwkrlBom8Ig==}
     engines: {node: '>=14'}
@@ -2610,9 +2420,6 @@ packages:
 
   birecord@0.1.1:
     resolution: {integrity: sha512-VUpsf/qykW0heRlC8LooCq28Kxn3mAqKohhDG/49rrsQ1dT1CXyj/pgXS+5BSRzFTR/3DyIBOqQOrGyZOh71Aw==}
-
-  bmp-ts@1.2.0:
-    resolution: {integrity: sha512-+4SpFsTOqmFCmfhyDRVp1p9B6TTKmMXalz3HQDI8KZnK5EK0C1HqxLyHcTL/AMivqy0jrd74JLQ1sTbsl4cwIA==}
 
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
@@ -2709,6 +2516,10 @@ packages:
   cliui@8.0.1:
     resolution: {integrity: sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==}
     engines: {node: '>=12'}
+
+  cloudinary@2.11.0:
+    resolution: {integrity: sha512-o2pAkDDqrzPFE/mn9GCfFjBIGQmPs++Ts6rtkFl4vY528DNHiMovKWjH16HBjeGa9iwI7eAad24aWN2emT0aww==}
+    engines: {node: '>=9'}
 
   clsx@2.1.1:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
@@ -3314,9 +3125,6 @@ packages:
   event-emitter@0.3.5:
     resolution: {integrity: sha512-D9rRn9y7kLPnJ+hMq7S/nhvoKwwvVJahBi2BPmx3bvbsEdK3W9ii8cBSGjP+72/LnM4n6fo3+dkCX5FeTQruXA==}
 
-  exif-parser@0.1.12:
-    resolution: {integrity: sha512-c2bQfLNbMzLPmzQuOr8fy0csy84WmwnER81W88DzTp9CYNPJ6yzOj2EZAh9pywYpqHnshVLHQJ8WzldAyfY+Iw==}
-
   expect-type@1.3.0:
     resolution: {integrity: sha512-knvyeauYhqjOYvQ66MznSMs83wmHrCycNEN6Ao+2AeYEfxUIkuiVxdEa1qlGEPK+We3n0THiDciYSsCcgW/DoA==}
     engines: {node: '>=12.0.0'}
@@ -3411,10 +3219,6 @@ packages:
   file-entry-cache@8.0.0:
     resolution: {integrity: sha512-XXTUwCvisa5oacNGRP9SfNtYBNAMi+RPwBFmblZEF7N7swHYQS6/Zfk7SRwx4D5j3CH211YNRco1DEMNVfZCnQ==}
     engines: {node: '>=16.0.0'}
-
-  file-type@22.4.0:
-    resolution: {integrity: sha512-4oLhG4uOjHQWnJIR5bIXVws8K123Cxh2+wynhWsUIwUhEbIepfMHKS0huZfJvFplD9Ur0AHVxSzE38dspus9Gg==}
-    engines: {node: '>=22'}
 
   fill-range@7.1.1:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
@@ -3753,10 +3557,6 @@ packages:
     resolution: {integrity: sha512-HGYWWS/ehqTV3xN10i23tkPkpH46MLCIMFNCaaKNavAXTF1RkqxawEPtnjnGZ6XKSInBKkiOA5BKS+aZiY3AvA==}
     engines: {node: '>=8'}
 
-  jimp@2.3.1:
-    resolution: {integrity: sha512-lotAI0I/r2rJUt+t9mKp2AQzGDL3CCTPOd5CFDt93/6B663AUjH1n7VSOQM+zPUjQfH4RUZWLhZg/7m6TTbPpQ==}
-    engines: {node: '>=22'}
-
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
@@ -3950,6 +3750,9 @@ packages:
 
   lodash.truncate@4.4.2:
     resolution: {integrity: sha512-jttmRe7bRse52OsWIMDLaXxWqRAmtIUccAQ3garviCqJjafXOfNMO0yMfNpdD6zbGaTU0P5Nz7e7gAT6cKmJRw==}
+
+  lodash@4.18.1:
+    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
   longest-streak@3.1.0:
     resolution: {integrity: sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g==}
@@ -4192,11 +3995,6 @@ packages:
     resolution: {integrity: sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==}
     engines: {node: '>= 0.6'}
 
-  mime@3.0.0:
-    resolution: {integrity: sha512-jSCU7/VB1loIWBZe14aEYHU/+1UMEHoaO7qxCOVJOw9GgH72VAWppxNcjU+x9a2k3GSIBXNKxXQFqRvvZ7vr3A==}
-    engines: {node: '>=10.0.0'}
-    hasBin: true
-
   min-indent@1.0.1:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
@@ -4330,10 +4128,6 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
-  opentype.js@2.0.2:
-    resolution: {integrity: sha512-LliKRkSHBh8+muxnIv+d+C09WDH8KOJWttdsbRDpekgfSet0KkhbVVFPci+W8D+ijV52VhPvTipL+6FuYL0F+w==}
-    hasBin: true
-
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
@@ -4369,18 +4163,9 @@ packages:
   package-manager-detector@1.6.0:
     resolution: {integrity: sha512-61A5ThoTiDG/C8s8UMZwSorAGwMJ0ERVGj2OjoW5pAalsNOg15+iQiPzrLJ4jhZ1HJzmC2PIHT2oEiH3R5fzNA==}
 
-  pako@1.0.11:
-    resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
-
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
     engines: {node: '>=6'}
-
-  parse-bmfont-ascii@1.0.6:
-    resolution: {integrity: sha512-U4RrVsUFCleIOBsIGYOMKjn9PavsGOXxbvYGtMOEfnId0SVNsgehXh1DxUdVPLoxd5mvcEtvmKs2Mmf0Mpa1ZA==}
-
-  parse-bmfont-binary@1.0.6:
-    resolution: {integrity: sha512-GxmsRea0wdGdYthjuUeWTMWPqm2+FAd4GI8vCvhgJsFnoGhTrLhXDDupwTo7rXVAgaLIGoVHDZS9p/5XbSqeWA==}
 
   parse-entities@2.0.0:
     resolution: {integrity: sha512-kkywGpCcRYhqQIchaWqZ875wzpS/bMKhz5HnN3p7wveJTkTtyAB/AlnS0f8DFSqYW1T82t6yEAkEcB+A1I3MbQ==}
@@ -4905,10 +4690,6 @@ packages:
   strnum@2.3.0:
     resolution: {integrity: sha512-ums3KNd42PGyx5xaoVTO1mjU1bH3NpY4vsrVlnv9PNGqQj8wd7rJ6nEypLrJ7z5vxK5RP0yMLo6J/Gsm62DI5Q==}
 
-  strtok3@10.10.1:
-    resolution: {integrity: sha512-uuXU2KlNtsS0DzVX2XrWkinJexA8aKUORvf4h1sbejC8YB572RgXo5iwo3hK/io/dEp77eR2101wHZF3Tm2z9A==}
-    engines: {node: '>=18'}
-
   style-mod@4.1.3:
     resolution: {integrity: sha512-i/n8VsZydrugj3Iuzll8+x/00GH2vnYsk1eomD8QiRrSAeW6ItbCQDtfXCeJHd0iwiNagqjQkvpvREEPtW3IoQ==}
 
@@ -5036,9 +4817,6 @@ packages:
   tinybench@2.9.0:
     resolution: {integrity: sha512-0+DUvqWMValLmha6lr4kD8iAMK1HzV0/aKnCtWb9v9641TnP/MFb7Pc2bxoxQjTXAErryXVgUOfv2YqNllqGeg==}
 
-  tinycolor2@1.6.0:
-    resolution: {integrity: sha512-XPaBkWQJdsf3pLKJV9p4qN/S+fm2Oj8AIPo1BTUhg5oxkvm9+SVEGFdhyOz7tTdUTfvxMiAs4sp6/eZO2Ew+pw==}
-
   tinyexec@1.1.2:
     resolution: {integrity: sha512-dAqSqE/RabpBKI8+h26GfLq6Vb3JVXs30XYQjdMjaj/c2tS8IYYMbIzP599KtRj7c57/wYApb3QjgRgXmrCukA==}
     engines: {node: '>=18'}
@@ -5072,10 +4850,6 @@ packages:
 
   to-vfile@8.0.0:
     resolution: {integrity: sha512-IcmH1xB5576MJc9qcfEC/m/nQCFt3fzMHz45sSlgJyTWjRbKW1HAkJpuf3DgE57YzIlZcwcBZA5ENQbBo4aLkg==}
-
-  token-types@6.2.1:
-    resolution: {integrity: sha512-FxXI5//am2o0yQYSKpBU+suNWz6sQOL4Mtx8joVCQ506nnf8V/S/l+9iSH2FwDLK4EyHHf0eVv6U3P6okpKWdw==}
-    engines: {node: '>=14.16'}
 
   toml-eslint-parser@1.0.3:
     resolution: {integrity: sha512-A5F0cM6+mDleacLIEUkmfpkBbnHJFV1d2rprHU2MXNk7mlxHq2zGojA+SRvQD1RoMo9gqjZPWEaKG4v1BQ48lw==}
@@ -5124,10 +4898,6 @@ packages:
 
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
-
-  uint8array-extras@1.6.0:
-    resolution: {integrity: sha512-8iAasVS4wUx0gPLjH8Xtz2PeDzTSiy8QiLGu2DT3X5GU+egFEQhpnbtkehbAwjvDcxIERmCYcysiODFmE3Ud0Q==}
-    engines: {node: '>=18'}
 
   undici-types@7.18.2:
     resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
@@ -5209,9 +4979,6 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
-
-  utif2@4.1.0:
-    resolution: {integrity: sha512-+oknB9FHrJ7oW7A2WZYajOcv4FcDR4CfoGB0dPNfxbi4GO05RRnFmt5oa23+9w32EanrYcSJWspUiJkLMs+37w==}
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
@@ -5335,9 +5102,6 @@ packages:
     resolution: {integrity: sha512-3hu+tD8YzSLGuFYtPRb48vdhKMi0KQV5sn+uWr8+7dMEq/2G/dtLrdDinkLjqq5TIbIBjYJ4Ax/n3YiaW7QM8A==}
     engines: {node: 20 || >=22}
 
-  wasm-feature-detect@1.10.1:
-    resolution: {integrity: sha512-+wz9+WpMKgQ7H1tm41nJbFwAvwX4DqY0jNY8Blw5Qe6hHg1yhCJ+AqU0R4lgX7p3pyo8irYIl1+mMNoBwSj2Zg==}
-
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
 
@@ -5421,9 +5185,6 @@ packages:
 
   zod@4.4.3:
     resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
-
-  zod@4.6.7:
-    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -5537,8 +5298,6 @@ snapshots:
       '@babel/helper-validator-identifier': 7.28.5
 
   '@bcoe/v8-coverage@1.0.2': {}
-
-  '@borewit/text-codec@0.2.3': {}
 
   '@bprogress/core@1.3.4': {}
 
@@ -6149,300 +5908,6 @@ snapshots:
   '@img/sharp-win32-x64@0.34.5':
     optional: true
 
-  '@jimp/core@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/file-ops': 2.3.1
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      buffer: 6.0.3
-      exif-parser: 0.1.12
-      file-type: 22.4.0(supports-color@10.2.2)
-      mime: 3.0.0
-      pako: 1.0.11
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/diff@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/plugin-resize': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/file-ops@2.3.1': {}
-
-  '@jimp/image-q@2.3.1': {}
-
-  '@jimp/jpeg-js@2.3.1': {}
-
-  '@jimp/js-bmp@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/image-q': 2.3.1
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      bmp-ts: 1.2.0
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/js-gif@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      buffer: 6.0.3
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/js-ico@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/js-png': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-resize': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      bmp-ts: 1.2.0
-      buffer: 6.0.3
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/js-jpeg@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/jpeg-js': 2.3.1
-      '@jimp/types': 2.3.1
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/js-png@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/pngjs': 2.3.1
-      '@jimp/types': 2.3.1
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/js-tiff@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      buffer: 6.0.3
-      utif2: 4.1.0
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-blit@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-blur@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/utils': 2.3.1
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-border@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      buffer: 6.0.3
-      zod: 4.6.7
-
-  '@jimp/plugin-circle@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-color@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      buffer: 6.0.3
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-contain@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-blit': 2.3.1
-      '@jimp/plugin-resize': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-cover@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-crop': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-resize': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-crop@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      buffer: 6.0.3
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-displace@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-dither@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-draw@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-fisheye@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-flip@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      buffer: 6.0.3
-      zod: 4.6.7
-
-  '@jimp/plugin-hash@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-bmp': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-jpeg': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-png': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-tiff': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-resize': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      any-base: 1.1.0
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-lut@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-mask@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-morphology@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      zod: 4.6.7
-
-  '@jimp/plugin-print@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-jpeg': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-png': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-blit': 2.3.1
-      '@jimp/plugin-draw': 2.3.1
-      '@jimp/types': 2.3.1
-      buffer: 6.0.3
-      opentype.js: 2.0.2
-      parse-bmfont-ascii: 1.0.6
-      parse-bmfont-binary: 1.0.6
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-quantize@2.3.1':
-    dependencies:
-      '@jimp/image-q': 2.3.1
-      buffer: 6.0.3
-      zod: 4.6.7
-
-  '@jimp/plugin-resize@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      buffer: 6.0.3
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-rotate@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-resize': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      buffer: 6.0.3
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/plugin-threshold@2.3.1(supports-color@10.2.2)':
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-color': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-hash': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@jimp/pngjs@2.3.1':
-    dependencies:
-      pako: 1.0.11
-
-  '@jimp/types@2.3.1':
-    dependencies:
-      zod: 4.6.7
-
-  '@jimp/utils@2.3.1':
-    dependencies:
-      '@jimp/types': 2.3.1
-      buffer: 6.0.3
-      tinycolor2: 1.6.0
-      zod: 4.6.7
-
-  '@jimp/wasm-avif@2.3.1':
-    dependencies:
-      '@jsquash/avif': 2.1.1
-      buffer: 6.0.3
-      zod: 4.6.7
-
-  '@jimp/wasm-jxl@2.3.1':
-    dependencies:
-      '@jsquash/jxl': 1.3.0
-      buffer: 6.0.3
-      zod: 4.6.7
-
-  '@jimp/wasm-webp@2.3.1':
-    dependencies:
-      '@jsquash/webp': 1.5.0
-      buffer: 6.0.3
-      wasm-feature-detect: 1.10.1
-      zod: 4.6.7
-
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
@@ -6461,18 +5926,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
-
-  '@jsquash/avif@2.1.1':
-    dependencies:
-      wasm-feature-detect: 1.10.1
-
-  '@jsquash/jxl@1.3.0':
-    dependencies:
-      wasm-feature-detect: 1.10.1
-
-  '@jsquash/webp@1.5.0':
-    dependencies:
-      wasm-feature-detect: 1.10.1
 
   '@keyv/bigmap@1.3.1(keyv@5.6.0)':
     dependencies:
@@ -7490,16 +6943,6 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.1
 
-  '@tokenizer/inflate@0.6.1(supports-color@10.2.2)':
-    dependencies:
-      debug: 4.4.3(supports-color@10.2.2)
-      strtok3: 10.10.1
-      token-types: 6.2.1
-    transitivePeerDependencies:
-      - supports-color
-
-  '@tokenizer/token@1.0.0': {}
-
   '@tybys/wasm-util@0.10.2':
     dependencies:
       tslib: 2.8.1
@@ -7815,8 +7258,6 @@ snapshots:
 
   ansis@4.3.0: {}
 
-  any-base@1.1.0: {}
-
   are-docs-informative@0.0.2: {}
 
   argparse@1.0.10:
@@ -7870,8 +7311,6 @@ snapshots:
       require-from-string: 2.0.2
 
   birecord@0.1.1: {}
-
-  bmp-ts@1.2.0: {}
 
   boolbase@1.0.0: {}
 
@@ -7962,6 +7401,10 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
       wrap-ansi: 7.0.0
+
+  cloudinary@2.11.0:
+    dependencies:
+      lodash: 4.18.1
 
   clsx@2.1.1: {}
 
@@ -8705,8 +8148,6 @@ snapshots:
       d: 1.0.2
       es5-ext: 0.10.64
 
-  exif-parser@0.1.12: {}
-
   expect-type@1.3.0: {}
 
   exsolve@1.0.8: {}
@@ -8805,15 +8246,6 @@ snapshots:
   file-entry-cache@8.0.0:
     dependencies:
       flat-cache: 4.0.1
-
-  file-type@22.4.0(supports-color@10.2.2):
-    dependencies:
-      '@tokenizer/inflate': 0.6.1(supports-color@10.2.2)
-      strtok3: 10.10.1
-      token-types: 6.2.1
-      uint8array-extras: 1.6.0
-    transitivePeerDependencies:
-      - supports-color
 
   fill-range@7.1.1:
     dependencies:
@@ -9190,43 +8622,6 @@ snapshots:
       html-escaper: 2.0.2
       istanbul-lib-report: 3.0.1
 
-  jimp@2.3.1(supports-color@10.2.2):
-    dependencies:
-      '@jimp/core': 2.3.1(supports-color@10.2.2)
-      '@jimp/diff': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-bmp': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-gif': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-ico': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-jpeg': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-png': 2.3.1(supports-color@10.2.2)
-      '@jimp/js-tiff': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-blit': 2.3.1
-      '@jimp/plugin-blur': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-border': 2.3.1
-      '@jimp/plugin-circle': 2.3.1
-      '@jimp/plugin-color': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-contain': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-cover': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-crop': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-displace': 2.3.1
-      '@jimp/plugin-dither': 2.3.1
-      '@jimp/plugin-draw': 2.3.1
-      '@jimp/plugin-fisheye': 2.3.1
-      '@jimp/plugin-flip': 2.3.1
-      '@jimp/plugin-hash': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-lut': 2.3.1
-      '@jimp/plugin-mask': 2.3.1
-      '@jimp/plugin-morphology': 2.3.1
-      '@jimp/plugin-print': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-quantize': 2.3.1
-      '@jimp/plugin-resize': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-rotate': 2.3.1(supports-color@10.2.2)
-      '@jimp/plugin-threshold': 2.3.1(supports-color@10.2.2)
-      '@jimp/types': 2.3.1
-      '@jimp/utils': 2.3.1
-    transitivePeerDependencies:
-      - supports-color
-
   jiti@2.7.0: {}
 
   js-tokens@10.0.0: {}
@@ -9404,6 +8799,8 @@ snapshots:
   lodash.merge@4.6.2: {}
 
   lodash.truncate@4.4.2: {}
+
+  lodash@4.18.1: {}
 
   longest-streak@3.1.0: {}
 
@@ -9966,8 +9363,6 @@ snapshots:
 
   mime-db@1.54.0: {}
 
-  mime@3.0.0: {}
-
   min-indent@1.0.1: {}
 
   minimatch@10.2.5:
@@ -10101,8 +9496,6 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  opentype.js@2.0.2: {}
-
   optionator@0.9.4:
     dependencies:
       deep-is: 0.1.4
@@ -10158,15 +9551,9 @@ snapshots:
 
   package-manager-detector@1.6.0: {}
 
-  pako@1.0.11: {}
-
   parent-module@1.0.1:
     dependencies:
       callsites: 3.1.0
-
-  parse-bmfont-ascii@1.0.6: {}
-
-  parse-bmfont-binary@1.0.6: {}
 
   parse-entities@2.0.0:
     dependencies:
@@ -10763,10 +10150,6 @@ snapshots:
 
   strnum@2.3.0: {}
 
-  strtok3@10.10.1:
-    dependencies:
-      '@tokenizer/token': 1.0.0
-
   style-mod@4.1.3: {}
 
   style-to-js@1.1.21:
@@ -10919,8 +10302,6 @@ snapshots:
 
   tinybench@2.9.0: {}
 
-  tinycolor2@1.6.0: {}
-
   tinyexec@1.1.2: {}
 
   tinyglobby@0.2.16:
@@ -10950,12 +10331,6 @@ snapshots:
   to-vfile@8.0.0:
     dependencies:
       vfile: 6.0.3
-
-  token-types@6.2.1:
-    dependencies:
-      '@borewit/text-codec': 0.2.3
-      '@tokenizer/token': 1.0.0
-      ieee754: 1.2.1
 
   toml-eslint-parser@1.0.3:
     dependencies:
@@ -10992,8 +10367,6 @@ snapshots:
   typescript@6.0.3: {}
 
   ufo@1.6.4: {}
-
-  uint8array-extras@1.6.0: {}
 
   undici-types@7.18.2: {}
 
@@ -11093,10 +10466,6 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.2.17
 
-  utif2@4.1.0:
-    dependencies:
-      pako: 1.0.11
-
   util-deprecate@1.0.2: {}
 
   vaul@1.1.2(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
@@ -11190,8 +10559,6 @@ snapshots:
 
   walk-up-path@4.0.0: {}
 
-  wasm-feature-detect@1.10.1: {}
-
   web-namespaces@2.0.1: {}
 
   webidl-conversions@8.0.1: {}
@@ -11263,7 +10630,5 @@ snapshots:
   yocto-queue@0.1.0: {}
 
   zod@4.4.3: {}
-
-  zod@4.6.7: {}
 
   zwitch@2.0.4: {}

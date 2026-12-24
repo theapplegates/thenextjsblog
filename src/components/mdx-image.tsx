@@ -1,5 +1,5 @@
 import { PostImage } from '@/components/post-image'
-import { ARTICLE_SIZES } from '@/lib/jimp-images'
+import { ARTICLE_SIZES } from '@/lib/cloudinary-images'
 import { cn } from '@/lib/utils'
 
 interface MDXImageProps {

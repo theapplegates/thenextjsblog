@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import type { Locale } from 'next-intl'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
-import { getPhoto } from '@/lib/jimp-images'
+import { getPhoto } from '@/lib/cloudinary-images'
 import { siteConfig } from '@/lib/site'
 
 export function getMetadata({
